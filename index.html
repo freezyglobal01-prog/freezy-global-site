@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Freezy Global Nig. Ltd.</title>
+  <meta name="description" content="Graphics design services and phone accessories – Freezy Global Nig. Ltd." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#FFD700; --black:#000; --blue:#0D1B2A; --dk:#0B1220; --gray:#f5f7fb; --ink:#111317;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111;background:#fff}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#0d1b2a, #0d1b2a 78%, rgba(13,27,42,.9)); box-shadow:0 2px 8px rgba(0,0,0,.15)}
+    .nav{display:flex;align-items:center;gap:16px; padding:14px 0;color:#fff}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:36px;height:36px;border-radius:50%;background:var(--gold);box-shadow:inset 0 -6px 14px rgba(0,0,0,.25)}
+    .brand h1{font:800 18px Montserrat,sans-serif;letter-spacing:.3px;margin:0}
+    .menu{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap}
+    .menu a{padding:8px 12px;border-radius:999px;color:#e9edf6;opacity:.95}
+    .menu a.active,.menu a:hover{background:rgba(255,255,255,.12);color:#fff}
+    .cta{background:var(--gold);color:#111;padding:9px 14px;border-radius:999px;font-weight:700}
+    .mobile-toggle{display:none}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg,#0d1b2a 0,#0d1b2a 60%, #0e2238);color:#fff}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:56px 0}
+    .hero h2{font:800 40px/1.1 Montserrat,sans-serif;margin:0 0 12px}
+    .hero p{opacity:.9;margin:0 0 22px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:2px solid transparent;font-weight:700}
+    .btn.primary{background:var(--gold);color:#111}
+    .btn.secondary{border-color:#2b3b52;color:#e9edf6}
+
+    /* Sections */
+    section{padding:56px 0}
+    h3.section-title{font:800 26px Montserrat,sans-serif;margin:0 0 18px;color:#0d1b2a}
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+    .card{background:#fff;border:1px solid #e8ebf2;border-radius:var(--radius);padding:16px;box-shadow:0 4px 14px rgba(6,15,30,.04)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef3fb;color:#1b2a44;font-weight:600;font-size:12px}
+
+    /* Products */
+    .product{display:flex;flex-direction:column;gap:10px}
+    .product img{border-radius:12px;background:#f0f2f7}
+    .product .price{font-weight:800}
+
+    /* Footer */
+    footer{background:#0b1220;color:#dbe3f0}
+    .footer-grid{display:grid;gap:16px;grid-template-columns:2fr 1fr 1fr}
+
+    /* Page routing */
+    [data-page]{display:none}
+    [data-page].active{display:block}
+
+    /* Forms */
+    form input, form textarea, form select{width:100%;padding:12px;border-radius:12px;border:1px solid #e6e9f2;background:#fff}
+    form label{font-size:13px;font-weight:600;color:#24324a}
+    form .row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+
+    /* Table */
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    td,th{padding:12px 14px;background:#fff;border:1px solid #e6e9f2}
+    th{background:#f4f7fc;text-align:left}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero .wrap{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+      .grid.cols-4{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .menu{display:none}
+      .mobile-toggle{display:inline-flex;margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:8px 10px}
+      .mobile-open .menu{display:flex;flex-direction:column;width:100%}
+    }
+    @media (max-width: 560px){
+      .grid.cols-3,.grid.cols-4{grid-template-columns:1fr}
+      form .row{grid-template-columns:1fr}
+      .hero h2{font-size:30px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" id="nav">
+      <a class="brand" href="#home" data-link>
+        <span class="logo" aria-hidden="true"></span>
+        <h1>Freezy Global Nig. Ltd.</h1>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle menu" onclick="document.getElementById('nav').classList.toggle('mobile-open')">☰</button>
+      <nav class="menu">
+        <a href="#home" data-link>Home</a>
+        <a href="#services" data-link>Services</a>
+        <a href="#products" data-link>Products</a>
+        <a href="#checkout" data-link>Checkout</a>
+        <a href="#account" data-link>Account</a>
+        <a href="#contact" data-link>Contact</a>
+        <a href="#admin" class="pill" data-link>Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO (Home) -->
+  <div class="hero" data-page id="home">
+    <div class="container wrap">
+      <div>
+        <h2>Creating Ideas, Designing Dreams</h2>
+        <p>Graphics design services and quality phone accessories for businesses and creators. Look good, work smart, and stay connected.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn primary" href="#products" data-link>Shop Accessories</a>
+          <a class="btn secondary" href="#services" data-link>Get a Design</a>
+        </div>
+      </div>
+      <div>
+        <img alt="Mockup" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200&auto=format&fit=crop"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES PAGE -->
+  <section class="container" data-page id="services">
+    <h3 class="section-title">Graphic Design Services</h3>
+    <p>Over 5 years crafting visuals that help brands stand out. Select a service and request a quote on WhatsApp.</p>
+
+    <div class="grid cols-4" id="servicesGrid"></div>
+
+    <div style="margin-top:22px">
+      <a class="btn primary" href="https://wa.me/2349164644390" target="_blank" rel="noopener">Request a Design on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS PAGE -->
+  <section class="container" data-page id="products">
+    <h3 class="section-title">Phone Accessories</h3>
+    <div class="grid cols-4" id="productsGrid"></div>
+  </section>
+
+  <!-- CHECKOUT PAGE -->
+  <section class="container" data-page id="checkout">
+    <h3 class="section-title">Checkout</h3>
+    <p class="pill">Demo only – totals are calculated locally. For real payments, connect Paystack later.</p>
+    <div class="card">
+      <table id="cartTable">
+        <thead>
+          <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <strong id="grandTotal">Total: ₦0</strong>
+        <a class="btn primary" id="paystackBtn" href="#">Pay (Coming Soon)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT PAGE -->
+  <section class="container" data-page id="account">
+    <h3 class="section-title">Account</h3>
+    <div class="card">
+      <form id="accountForm">
+        <div class="row">
+          <div>
+            <label>Full Name</label>
+            <input required name="name" placeholder="Your name" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input required type="email" name="email" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Password</label>
+            <input required type="password" name="password" placeholder="Min 6 characters" />
+          </div>
+          <div>
+            <label>Phone</label>
+            <input name="phone" placeholder="0916 464 4390" />
+          </div>
+        </div>
+        <button class="btn primary" type="submit">Create / Update Account</button>
+      </form>
+      <p id="accountMsg" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section class="container" data-page id="contact">
+    <h3 class="section-title">Contact Us</h3>
+    <div class="card">
+      <form id="contactForm">
+        <div class="row">
+          <div>
+            <label>Name</label>
+            <input required name="name" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input required type="email" name="email" />
+          </div>
+        </div>
+        <label>Message</label>
+        <textarea rows="5" name="message" required placeholder="Tell us what you need…"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn primary" type="submit">Send Email</button>
+          <a class="btn secondary" href="https://wa.me/2349164644390" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </form>
+      <div style="margin-top:12px;color:#22324d">
+        <strong>WhatsApp:</strong> 09164644390 &nbsp; • &nbsp; <strong>Email:</strong> freezyglobal01@gmail.com
+      </div>
+    </div>
+
+    <section style="margin-top:28px">
+      <h3 class="section-title">About Freezy Global</h3>
+      <div class="card">
+        <p>I’m a creative entrepreneur with a passion for design and technology. Through my brand, I offer professional graphics design services and a wide range of quality phone accessories, giving individuals and businesses the tools they need to look good, work smart, and stay connected.</p>
+        <p>With over 5 years of design experience, I craft logos, flyers, business cards, banners, and brand identities that help my clients stand out and tell their story visually. On the tech side, I provide original phone accessories — from chargers and cases to headsets and more — ensuring style meets functionality.</p>
+        <p>Whether you need a brand that turns heads or gadgets that keep you ahead, I’m here to deliver creativity, quality, and reliability in every project.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- ADMIN (Private) -->
+  <section class="container" data-page id="admin">
+    <h3 class="section-title">Admin Dashboard</h3>
+    <div class="card" id="adminGate">
+      <p><strong>Login to continue.</strong> (Demo-only client-side lock)</p>
+      <form id="adminLogin">
+        <label>Password</label>
+        <input type="password" placeholder="Enter admin password" required />
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+      <p class="pill">Default password: <code>freezy-admin</code> — change in code later.</p>
+    </div>
+
+    <div class="card" id="adminArea" style="display:none">
+      <h4 style="margin-top:0">Quick Actions</h4>
+      <div class="grid cols-3">
+        <div class="card">
+          <h4>Add / Edit Service</h4>
+          <form id="serviceForm">
+            <label>Title</label>
+            <input name="title" placeholder="Logo Design" required>
+            <label>Description</label>
+            <textarea name="desc" rows="3" placeholder="Short description"></textarea>
+            <button class="btn primary" type="submit">Save Service</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4>Add / Edit Product</h4>
+          <form id="productForm">
+            <label>Name</label>
+            <input name="name" placeholder="Wireless Earbuds" required>
+            <label>Price (₦)</label>
+            <input type="number" name="price" min="0" step="100" required>
+            <label>Image URL (optional)</label>
+            <input name="image" placeholder="https://…">
+            <button class="btn primary" type="submit">Save Product</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4>Data</h4>
+          <button class="btn secondary" id="exportBtn">Export JSON</button>
+          <button class="btn secondary" id="importBtn">Import JSON</button>
+          <input id="importInput" type="file" accept="application/json" style="display:none" />
+        </div>
+      </div>
+      <h4>Services</h4>
+      <div id="adminServices" class="grid cols-3"></div>
+      <h4 style="margin-top:18px">Products</h4>
+      <div id="adminProducts" class="grid cols-4"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="padding:26px 0">
+      <div class="footer-grid">
+        <div>
+          <div class="brand"><span class="logo"></span><h1 style="color:#fff">Freezy Global</h1></div>
+          <p style="opacity:.85">Premium graphics design & phone accessories in Nigeria.</p>
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <p>WhatsApp: 09164644390<br>Email: freezyglobal01@gmail.com</p>
+        </div>
+        <div>
+          <strong>Links</strong>
+          <p><a href="#services" data-link>Services</a><br><a href="#products" data-link>Products</a><br><a href="#checkout" data-link>Checkout</a></p>
+        </div>
+      </div>
+      <p style="margin-top:18px;opacity:.7">© <span id="year"></span> Freezy Global Nig. Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+  /* ====== Simple SPA Router (hash) ====== */
+  const pages = Array.from(document.querySelectorAll('[data-page]'));
+  const menuLinks = Array.from(document.querySelectorAll('[data-link]'));
+  function route(){
+    const hash = (location.hash || '#home').replace('#','');
+    pages.forEach(p=>p.classList.remove('active'));
+    const page = document.getElementById(hash) || document.getElementById('home');
+    page.classList.add('active');
+    menuLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+hash));
+    // close mobile menu
+    document.getElementById('nav').classList.remove('mobile-open');
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ====== Data (localStorage) ====== */
+  const store = {
+    get(key, fallback){
+      try{return JSON.parse(localStorage.getItem(key)) ?? fallback}catch(e){return fallback}
+    },
+    set(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+  };
+
+  const defaultServices = [
+    'Logo Design','Flyer & Poster Design','Business Card Design','Social Media Graphics','Brand Identity Design','Brochure & Catalogue','Banner & Signage','Product Packaging','Invitation Cards','T‑Shirt & Merchandise','Photo Retouching','Presentation & Pitch Deck','Menu Design','Letterhead & Stationery','Album/Mixtape Cover Art'
+  ].map(t=>({title:t, desc:''}));
+
+  const defaultProducts = [
+    {name:'Phone Case', price:3500},
+    {name:'Wireless Earbuds', price:12000},
+    {name:'Phone Charger', price:4000},
+    {name:'USB Cable (Type‑C)', price:3000},
+    {name:'Power Bank 10,000mAh', price:15000},
+    {name:'Bluetooth Earbuds', price:10000},
+    {name:'Memory Card 64GB', price:8000},
+    {name:'Smartwatch', price:18000},
+    {name:'Portable Speaker', price:8000},
+    {name:'Wireless Charger', price:9000}
+  ];
+
+  const services = store.get('fg_services', defaultServices);
+  const products = store.get('fg_products', defaultProducts);
+  const cart = store.get('fg_cart', []);
+
+  function naira(n){ return '₦' + (n||0).toLocaleString('en-NG'); }
+
+  /* ====== Render Services ====== */
+  function renderServices(){
+    const grid = document.getElementById('servicesGrid');
+    grid.innerHTML = '';
+    services.forEach((s,idx)=>{
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = `<strong>${s.title}</strong><p style="opacity:.8">${s.desc||''}</p>`;
+      grid.appendChild(el);
+    });
+    // Admin list
+    const admin = document.getElementById('adminServices');
+    if(admin){
+      admin.innerHTML = '';
+      services.forEach((s,i)=>{
+        const d = document.createElement('div'); d.className='card';
+        d.innerHTML = `<strong>${s.title}</strong><p>${s.desc||''}</p>
+        <div style='display:flex;gap:8px'><button class='btn secondary' data-editsvc='${i}'>Edit</button><button class='btn secondary' data-delsvc='${i}'>Delete</button></div>`;
+        admin.appendChild(d);
+      });
+    }
+  }
+
+  /* ====== Render Products ====== */
+  function renderProducts(){
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = '';
+    products.forEach((p,i)=>{
+      const el = document.createElement('div');
+      el.className = 'card product';
+      const img = p.image || 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=1200&auto=format&fit=crop';
+      el.innerHTML = `<img alt='' src='${img}'/><strong>${p.name}</strong><span class='price'>${naira(p.price)}</span>
+        <button class='btn primary' data-add='${i}'>Add to Cart</button>`;
+      grid.appendChild(el);
+    });
+    // Admin list
+    const admin = document.getElementById('adminProducts');
+    if(admin){
+      admin.innerHTML = '';
+      products.forEach((p,i)=>{
+        const d=document.createElement('div'); d.className='card';
+        d.innerHTML = `<strong>${p.name}</strong><div>${naira(p.price)}</div>
+        <div style='display:flex;gap:8px;margin-top:8px'><button class='btn secondary' data-editprod='${i}'>Edit</button><button class='btn secondary' data-delprod='${i}'>Delete</button></div>`;
+        admin.appendChild(d);
+      });
+    }
+  }
+
+  /* ====== Cart ====== */
+  function addToCart(idx){
+    const p = products[idx];
+    const found = cart.find(c=>c.name===p.name);
+    if(found) found.qty++; else cart.push({name:p.name, price:p.price, qty:1});
+    store.set('fg_cart', cart); renderCart(); alert('Added to cart');
+  }
+  function removeFromCart(i){ cart.splice(i,1); store.set('fg_cart', cart); renderCart(); }
+  function renderCart(){
+    const body = document.querySelector('#cartTable tbody');
+    body.innerHTML = '';
+    let total = 0;
+    cart.forEach((c,i)=>{
+      const line = c.qty*c.price; total += line;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${c.name}</td><td>${c.qty}</td><td>${naira(c.price)}</td><td>${naira(line)}</td>
+      <td><button class='btn secondary' data-delcart='${i}'>Remove</button></td>`;
+      body.appendChild(tr);
+    });
+    document.getElementById('grandTotal').textContent = 'Total: ' + naira(total);
+  }
+
+  /* ====== Account ====== */
+  const acctForm = document.getElementById('accountForm');
+  acctForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(acctForm).entries());
+    store.set('fg_user', data);
+    document.getElementById('accountMsg').textContent = 'Account saved locally. You are logged in, '+data.name+'!';
+  });
+
+  /* ====== Contact ====== */
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(contactForm).entries());
+    const mailto = `mailto:freezyglobal01@gmail.com?subject=New%20Message%20from%20${encodeURIComponent(data.name)}&body=${encodeURIComponent(data.message)}%0A%0AReply:%20${encodeURIComponent(data.email)}`;
+    location.href = mailto;
+  });
+
+  /* ====== Admin ====== */
+  document.getElementById('adminLogin').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const val = e.target.querySelector('input').value;
+    if(val === 'freezy-admin'){
+      document.getElementById('adminGate').style.display='none';
+      document.getElementById('adminArea').style.display='block';
+    } else alert('Wrong password');
+  });
+
+  document.getElementById('serviceForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const f = new FormData(e.target);
+    services.push({title:f.get('title'), desc:f.get('desc')});
+    store.set('fg_services', services); e.target.reset(); renderServices();
+  });
+  document.getElementById('productForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const f = new FormData(e.target);
+    products.push({name:f.get('name'), price:Number(f.get('price')), image:f.get('image')});
+    store.set('fg_products', products); e.target.reset(); renderProducts();
+  });
+
+  // Delegated actions
+  document.addEventListener('click', (e)=>{
+    const add = e.target.closest('[data-add]'); if(add){ addToCart(Number(add.dataset.add)); }
+    const delc = e.target.closest('[data-delcart]'); if(delc){ removeFromCart(Number(delc.dataset.delcart)); }
+    const delsvc = e.target.closest('[data-delsvc]'); if(delsvc){ services.splice(Number(delsvc.dataset.delsvc),1); store.set('fg_services', services); renderServices(); }
+    const delprod = e.target.closest('[data-delprod]'); if(delprod){ products.splice(Number(delprod.dataset.delprod),1); store.set('fg_products', products); renderProducts(); }
+    const editsvc = e.target.closest('[data-editsvc]'); if(editsvc){ const i=Number(editsvc.dataset.editsvc); const t=prompt('Service title', services[i].title); const d=prompt('Description', services[i].desc||''); if(t){services[i].title=t; services[i].desc=d||''; store.set('fg_services', services); renderServices();}}
+    const editprod = e.target.closest('[data-editprod]'); if(editprod){ const i=Number(editprod.dataset.editprod); const n=prompt('Name', products[i].name); const p=Number(prompt('Price', products[i].price)); const im=prompt('Image URL', products[i].image||''); if(n && !Number.isNaN(p)){ products[i]={name:n, price:p, image:im}; store.set('fg_products', products); renderProducts(); }}
+  });
+
+  // Export / Import
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    const data = {services, products};
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='freezy-data.json'; a.click();
+  });
+  document.getElementById('importBtn').addEventListener('click', ()=> document.getElementById('importInput').click());
+  document.getElementById('importInput').addEventListener('change', async (e)=>{
+    const file = e.target.files[0]; if(!file) return;
+    const text = await file.text();
+    try{ const data = JSON.parse(text); if(data.services) {services.length=0; services.push(...data.services);} if(data.products){products.length=0; products.push(...data.products);} store.set('fg_services', services); store.set('fg_products', products); renderServices(); renderProducts(); alert('Imported!');}
+    catch(err){ alert('Invalid JSON'); }
+  });
+
+  // Init
+  function init(){
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderServices(); renderProducts(); renderCart(); route();
+  }
+  window.addEventListener('load', init);
+  </script>
+</body>
+</html>
