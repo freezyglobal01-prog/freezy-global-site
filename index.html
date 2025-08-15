@@ -481,6 +481,55 @@
     catch(err){ alert('Invalid JSON'); }
   });
 
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freezy Global - Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        button {
+            background-color: gold;
+            color: black;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: darkgoldenrod;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pay for Your Order</h1>
+    <p>Click the button below to make a secure payment.</p>
+    <button type="button" onclick="payWithPaystack()">Pay Now</button>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+        function payWithPaystack() {
+            var handler = PaystackPop.setup({
+                key: 'pk_live_31ccec42c86cb47ea9d3b0af6eeb6d2dc9c08291', // Replace with your public key
+                email: 'customer@example.com', // Can be dynamic
+                amount: 5000 * 100, // Amount in kobo (5000 = ₦50)
+                currency: 'NGN',
+                ref: 'FG' + Math.floor((Math.random() * 1000000000) + 1),
+                callback: function(response){
+                    alert('Payment successful! Reference: ' + response.reference);
+                },
+                onClose: function(){
+                    alert('Payment window closed.');
+                }
+            });
+            handler.openIframe();
+
   // Init
   function init(){
     document.getElementById('year').textContent = new Date().getFullYear();
